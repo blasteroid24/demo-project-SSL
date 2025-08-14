@@ -4,6 +4,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 
 export default function LandingPage() {
+  
   return (
     <main className="bg-[#0a0a0a] text-white min-h-screen overflow-hidden">
       {/* Hero Section */}
