@@ -1,103 +1,101 @@
+"use client";
+
 import Image from "next/image";
+import { motion } from "framer-motion";
 
-export default function Home() {
+export default function LandingPage() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
+    <main className="bg-[#0a0a0a] text-white min-h-screen overflow-hidden">
+      {/* Hero Section */}
+      <section className="relative h-screen flex items-center justify-center text-center">
         <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
+          src="/images.jpeg" 
+          alt="Gaming Background"
+          fill
+          className="object-cover opacity-40"
         />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.js
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+        <div className="relative z-10 max-w-3xl">
+          <motion.h1
+            initial={{ opacity: 0, y: -50 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="text-5xl md:text-7xl font-extrabold mb-6 text-[#ff007a] drop-shadow-lg"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            Level Up Your Gaming Experience
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.4, duration: 0.8 }}
+            className="text-lg md:text-xl text-gray-300 mb-8"
           >
-            Read our docs
-          </a>
+            Join millions of players and dive into the next generation of
+            immersive gameplay.
+          </motion.p>
+          <motion.a
+            whileHover={{ scale: 1.05 }}
+            href="#games"
+            className="bg-[#ff007a] px-6 py-3 rounded-full font-semibold shadow-lg hover:bg-[#ff3399] transition"
+          >
+            Explore Games
+          </motion.a>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
+      </section>
+
+      {/* Featured Games */}
+      <section id="games" className="py-20 px-6 max-w-7xl mx-auto">
+        <h2 className="text-4xl font-bold mb-12 text-center text-[#ff007a]">
+          Featured Games
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          {[
+            { title: "Cyber Raid", img: "/game1.jpeg" },
+            { title: "Dragon Hunt", img: "/game2.jpeg" },
+            { title: "Neon Drift", img: "/game3.jpeg" },
+          ].map((game, index) => (
+            <motion.div
+              key={index}
+              whileHover={{ scale: 1.05 }}
+              className="bg-[#1a1a1a] rounded-xl overflow-hidden shadow-lg"
+            >
+              <Image
+                src={game.img}
+                alt={game.title}
+                width={400}
+                height={250}
+                className="object-cover w-full h-56"
+              />
+              <div className="p-4">
+                <h3 className="text-2xl font-bold mb-2">{game.title}</h3>
+                <p className="text-gray-400">
+                  Experience thrilling action and stunning visuals.
+                </p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* Call to Action */}
+      <section className="bg-gradient-to-r from-[#ff007a] to-purple-600 py-16 text-center">
+        <h2 className="text-3xl md:text-4xl font-bold mb-4">
+          Ready to Play?
+        </h2>
+        <p className="text-lg mb-6">
+          Sign up today and be part of the ultimate gaming community.
+        </p>
         <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
+          href="/signup"
+          className="bg-white text-[#ff007a] px-8 py-3 rounded-full font-semibold hover:bg-gray-200 transition"
         >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
+          Join Now
         </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-black py-6 text-center text-gray-500 text-sm">
+        © {new Date().getFullYear()} GameVerse. All Rights Reserved.
       </footer>
-    </div>
+    </main>
   );
 }
